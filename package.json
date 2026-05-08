@@ -1,6 +1,6 @@
 {
   "name": "@snaha/swarm-pot",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Pure-TypeScript Proximity Order Trie (POT) for Swarm — a WASM-free port of potjs that's wire-compatible with the Go reference implementation.",
   "license": "Apache-2.0",
   "author": "snaha",
