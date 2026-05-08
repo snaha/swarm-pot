@@ -1,0 +1,25 @@
+swarm-pot
+Copyright 2026 snaha
+
+This product is a derivative work of the following projects:
+
+- potjs (https://github.com/brainiac-five/potjs)
+  Copyright (c) brainiac-five.
+  The original WASM-backed JavaScript wrapper around the Go Proximity
+  Order Trie. This package is a pure-TypeScript port of potjs that drops
+  the WASM blob while preserving the same on-the-wire format. The
+  `createPotCompat()` shim in src/compat.ts mirrors the public surface
+  exposed by potjs's `globalThis.pot` so existing potjs consumers can
+  migrate in place. Refs produced by either implementation are
+  interchangeable.
+
+- proximity-order-trie (https://github.com/ethersphere/proximity-order-trie)
+  Copyright (c) Ethereum Swarm contributors. Licensed under the BSD
+  3-Clause License.
+  The Go reference implementation of the Proximity Order Trie that both
+  potjs and this package port. The algorithm core in src/elements/
+  (`MemNode`, `SwarmNode`, `SingleOrder` / `SwarmPot` modes,
+  `Find` / `Update` / `Iterate`, the `Wedge` / `Whirl` / `Whack` ops) and
+  the `BeeLoadSaver` wire format follow the Go sources directly. See
+  README.md for findings on points where this port had to diverge
+  (notably the JS signed-modulo fix in SwarmNode.MarshalBinary).

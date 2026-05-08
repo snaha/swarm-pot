@@ -1,0 +1,80 @@
+{
+  "name": "@snaha/swarm-pot",
+  "version": "0.0.1",
+  "description": "Pure-TypeScript Proximity Order Trie (POT) for Swarm — a WASM-free port of potjs that's wire-compatible with the Go reference implementation.",
+  "license": "Apache-2.0",
+  "author": "snaha",
+  "homepage": "https://github.com/snaha/swarm-pot",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/snaha/swarm-pot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/snaha/swarm-pot/issues"
+  },
+  "keywords": [
+    "swarm",
+    "ethswarm",
+    "ethereum",
+    "pot",
+    "proximity-order-trie",
+    "mantaray",
+    "kvs",
+    "potjs"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./elements": {
+      "types": "./dist/elements/index.d.ts",
+      "import": "./dist/elements/index.js"
+    },
+    "./persister": {
+      "types": "./dist/persister/index.d.ts",
+      "import": "./dist/persister/index.js"
+    }
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "NOTICE",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "packageManager": "pnpm@10.0.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "check": "tsc --noEmit",
+    "typecheck": "pnpm check",
+    "build": "tsc -p tsconfig.build.json",
+    "clean": "rm -rf dist",
+    "lint": "prettier --check . && eslint .",
+    "format": "prettier --write . && eslint . --fix",
+    "knip": "knip",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:all": "pnpm lint && pnpm check && pnpm knip",
+    "prepublishOnly": "pnpm clean && pnpm build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^25.6.0",
+    "eslint": "^10.2.1",
+    "eslint-config-prettier": "^10.1.8",
+    "globals": "^17.5.0",
+    "knip": "^6.5.0",
+    "prettier": "^3.8.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.59.0",
+    "vitest": "^3.2.0"
+  }
+}
